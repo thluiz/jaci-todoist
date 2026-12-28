@@ -78,7 +78,7 @@ function fakeApi(): TodoistApi & { recorder: Recorder } {
       section_id: "s-home",
       parent_id: null,
       content: "home task",
-      due: { string: "every monday", is_recurring: true },
+      due: { date: "2026-12-28", string: "every monday", is_recurring: true },
     },
     "t-shed": { id: "t-shed", project_id: SHED, section_id: null, parent_id: null, content: "shed task" },
     "t-private": { id: "t-private", project_id: PRIVATE, section_id: null, parent_id: null, content: "secret" },
@@ -418,6 +418,17 @@ describe("handlers", () => {
     expect(task.project).toBe("home");
     expect(JSON.stringify(task)).not.toContain(HOME);
     expect(task.section).toBe("Groceries");
+  });
+
+  test("a recurring task carries its resolved date without losing the phrasing", async () => {
+    const api = fakeApi();
+    const task = (await runTool(
+      "todoist_get_task",
+      { task_id: "t-home" },
+      { principal: guest, api },
+    )) as Record<string, unknown>;
+    expect(task.due).toBe("every monday");
+    expect(task.due_date).toBe("2026-12-28");
   });
 });
 

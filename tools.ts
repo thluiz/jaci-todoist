@@ -134,6 +134,9 @@ async function shapeTask(task: Task, principal: Principal, api: TodoistApi): Pro
     priority: task.priority,
     labels: task.labels?.length ? task.labels : undefined,
     due: task.due?.string ?? task.due?.date ?? undefined,
+    // The resolved date, next to the human phrasing: "every year" alone does
+    // not say which day it falls on.
+    due_date: task.due?.date ?? undefined,
     is_recurring: task.due?.is_recurring || undefined,
     url: task.url,
   };

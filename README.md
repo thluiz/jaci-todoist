@@ -135,6 +135,15 @@ The route and the ACL are two views of the same list, so generating one from
 the other is what keeps them from drifting. Adding a consumer is one edit to
 `acl.json`, a re-render, and a reload — no code change and no restart.
 
+A consumer that is not an agent, such as a scheduled script, can hold its own
+key and arrive by another listener. Mark it `"agentRoute": false` in `acl.json`
+and `render-route.sh` leaves it out, so nobody on the agent-facing listener can
+borrow its scope. That other route must forward `X-Api-Key` unchanged and must
+not live in a directory included by a listener reachable from the network.
+
+`"projects": "*"` also covers projects mapped *later*, for other consumers. Once
+the service has more than one, name the projects explicitly instead.
+
 ## Running it
 
 ```bash
@@ -183,6 +192,9 @@ over the machine's VPN.
 | `todoist_list_labels` | — |
 | `todoist_list_comments` | `task_id` |
 | `todoist_add_comment` | `task_id`, `content` |
+
+A task's `due` is the phrasing shown in Todoist (`every year`) and `due_date` is
+the date it resolves to.
 
 Sections may be given by the name shown in Todoist or by id. Project ids never
 appear in a request or a response.

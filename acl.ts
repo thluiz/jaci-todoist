@@ -47,6 +47,12 @@ export interface PrincipalConfig {
    * asked for explicitly, which is the safer way round.
    */
   defaultProject?: string;
+  /**
+   * Read only by render-route.sh: `false` keeps this principal off the
+   * agent-facing listener, where any caller could borrow its key. Such a
+   * consumer sends its own X-Api-Key through another route.
+   */
+  agentRoute?: boolean;
 }
 
 export interface AclFile {
